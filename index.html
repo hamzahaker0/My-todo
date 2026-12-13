@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قائمة مهامي</title>
+<meta name="claude:search" content="قائمة مهام عربية بتصميم عصري. شريط تقدم يومي، أولويات ملونة، تذكير بالوقت، زر عائم لإضافة مهمة، حفظ تلقائي في المتصفح ودعم الوضع الداكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--tx:#18201e;--mut:#7a837f;--ac:#0f7b6c;--ac2:#14a58f;--bd:#e6e8e3;--rd:#d64545;--or:#e8912d;--sh:0 2px 10px #0000000d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121514;--card:#1d2321;--tx:#eef2f0;--mut:#8d9894;--ac:#2fbfa6;--ac2:#1f8f7c;--bd:#2a312f;--rd:#f07a7a;--or:#f0a654;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121514;--card:#1d2321;--tx:#eef2f0;--mut:#8d9894;--ac:#2fbfa6;--ac2:#1f8f7c;--bd:#2a312f;--rd:#f07a7a;--or:#f0a654;--sh:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:18px 16px 120px}
+.hi{font-size:26px;font-weight:800;margin:6px 0 2px}
+.date{color:var(--mut);font-size:14px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 24px #0f7b6c33}
+.hero .n{font-size:15px;opacity:.9}.hero .big{font-size:30px;font-weight:800;margin:2px 0 12px}
+.bar{height:8px;background:#ffffff40;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:8px;transition:width .4s}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:18px 0 14px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:600;padding:9px;border-radius:10px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--ac);color:#fff}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh);border-inline-start:5px solid var(--bd);animation:in .25s ease}
+li.p1{border-inline-start-color:var(--or)}li.p2{border-inline-start-color:var(--rd)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ck{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);flex:none;margin:0;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.ck:checked{background:var(--ac);border-color:var(--ac)}
+.ck:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:700}
+.t{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px}
+li.done .t b{text-decoration:line-through;color:var(--mut);font-weight:400}
+.chip{display:inline-block;margin-top:5px;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--bg);color:var(--mut)}
+.chip.late{background:#d6454520;color:var(--rd)}.chip.today{background:#0f7b6c20;color:var(--ac)}
+.del{border:0;background:transparent;color:var(--mut);font-size:18px;padding:6px;cursor:pointer;opacity:.7}
+.empty{text-align:center;color:var(--mut);padding:50px 0;font-size:16px}.empty div{font-size:44px;margin-bottom:8px}
+.fab{position:fixed;inset-inline-end:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:32px;box-shadow:0 8px 20px #0f7b6c55;cursor:pointer;z-index:5}
+.ov{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:10}
+.ov.show{display:flex}
+.sheet{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet h2{margin:0;font-size:18px}
+.sheet input[type=text],.sheet input[type=datetime-local]{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:13px}
+.pri{display:flex;gap:8px}
+.pri button{flex:1;border:1.5px solid var(--bd);background:transparent;color:var(--tx);font:inherit;padding:9px;border-radius:12px;cursor:pointer}
+.pri button.on[data-p="0"]{border-color:var(--ac);background:#0f7b6c1a}
+.pri button.on[data-p="1"]{border-color:var(--or);background:#e8912d1f}
+.pri button.on[data-p="2"]{border-color:var(--rd);background:#d645451f}
+.go{border:0;background:var(--ac);color:#fff;font:inherit;font-weight:700;padding:14px;border-radius:14px;cursor:pointer}
+#alert{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline:14px;max-width:532px;margin:0 auto;display:none;background:var(--tx);color:var(--bg);border-radius:16px;padding:14px 16px;font-weight:700;justify-content:space-between;align-items:center;gap:10px;z-index:20;box-shadow:0 10px 30px #0004}
+#alert button{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="alert"><span id="alertTxt"></span><button id="alertOk">تمام</button></div>
+<main>
+<div class="hi" id="hi">مرحباً 👋</div>
+<div class="date" id="date"></div>
+<div class="hero"><div class="n" id="hn"></div><div class="big" id="hb"></div><div class="bar"><i id="bar"></i></div></div>
+<div class="seg" id="tabs"><button data-f="all" class="on">الكل</button><button data-f="open">المتبقي</button><button data-f="done">المنجز</button></div>
+<ul id="list"></ul>
+</main>
+<button class="fab" id="fab" aria-label="مهمة جديدة">+</button>
+<div class="ov" id="ov"><div class="sheet">
+  <h2>مهمة جديدة</h2>
+  <input type="text" id="txt" placeholder="شنو تبي تنجز؟" maxlength="200">
+  <input type="datetime-local" id="when" aria-label="وقت التذكير">
+  <div class="pri" id="pri"><button data-p="0" class="on">عادية</button><button data-p="1">مهمة</button><button data-p="2">عاجلة</button></div>
+  <button class="go" id="addBtn">إضافة المهمة</button>
+</div></div>
+<script>
+(function(){
+var LN=function(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications};
+function sched(t){var L=LN();if(!L||!t.when||t.done||t.when<=Date.now())return;try{L.schedule({notifications:[{id:t.nid,title:"تذكير",body:t.text,schedule:{at:new Date(t.when),allowWhileIdle:true}}]})}catch(e){}}
+function unsched(t){var L=LN();if(!L||!t.nid)return;try{L.cancel({notifications:[{id:t.nid}]})}catch(e){}}
+var KEY="todo-v1",tasks=[],filter="all",pr=0;
+function load(){try{var r=localStorage.getItem(KEY);if(r)tasks=JSON.parse(r)||[]}catch(e){tasks=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function same(a,b){return new Date(a).toDateString()===new Date(b).toDateString()}
+function fmt(ts){var d=new Date(ts),t=d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+  return same(ts,Date.now())?"اليوم "+t:d.toLocaleDateString("ar",{weekday:"short",day:"numeric",month:"short"})+" "+t}
+function head(){
+  var h=new Date().getHours();
+  $("hi").textContent=(h<12?"صباح الخير":h<18?"مساء النور":"مساء الخير")+" 👋";
+  $("date").textContent=new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
+  var d=tasks.filter(function(t){return t.done}).length,n=tasks.length;
+  $("hn").textContent=n?"تقدمك":"ابدأ يومك";
+  $("hb").textContent=n?(d+" من "+n+" منجزة"):"ما عندك مهام";
+  $("bar").style.width=(n?d/n*100:0)+"%";
+}
+function render(){
+  head();
+  var items=tasks.filter(function(t){return filter==="all"||(filter==="done")===t.done})
+   .sort(function(a,b){return (a.done-b.done)||(b.p-a.p)||((a.when||9e15)-(b.when||9e15))});
+  if(!items.length){$("list").innerHTML='<div class="empty"><div>🌿</div>لا توجد مهام هنا</div>';return}
+  $("list").innerHTML=items.map(function(t){
+    var c="";if(t.when){var late=!t.done&&t.when<Date.now();c='<span class="chip '+(late?"late":same(t.when,Date.now())?"today":"")+'">⏰ '+fmt(t.when)+'</span>'}
+    return '<li class="p'+(t.p||0)+(t.done?" done":"")+'" data-id="'+t.id+'"><input type="checkbox" class="ck"'+(t.done?" checked":"")+'><div class="t"><b>'+esc(t.text)+'</b><br>'+c+'</div><button class="del" aria-label="حذف">✕</button></li>';
+  }).join("");
+}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();setTimeout(function(){o.stop()},300)}catch(e){}}
+function ring(t){
+  $("alertTxt").textContent="⏰ "+t.text;$("alert").style.display="flex";beep();
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+  try{if("Notification"in window&&Notification.permission==="granted")new Notification("تذكير",{body:t.text})}catch(e){}
+}
+function check(){
+  var n=Date.now(),ch=false;
+  tasks.forEach(function(t){if(t.when&&!t.done&&!t.fired&&t.when<=n){t.fired=true;ch=true;ring(t)}});
+  if(ch){save();render()}
+}
+function openSheet(){$("ov").classList.add("show");setTimeout(function(){$("txt").focus()},150)}
+function closeSheet(){$("ov").classList.remove("show")}
+function add(){
+  var v=$("txt").value.trim();if(!v)return;
+  var w=$("when").value?new Date($("when").value).getTime():null;
+  var nt={id:Date.now()+"",nid:Math.floor(Math.random()*2e9)+1,text:v,done:false,when:w,fired:false,p:pr};tasks.unshift(nt);sched(nt);
+  $("txt").value="";$("when").value="";pr=0;setPri();closeSheet();save();render();
+  try{if(w&&"Notification"in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
+}
+function setPri(){[].forEach.call($("pri").children,function(b){b.classList.toggle("on",+b.dataset.p===pr)})}
+$("fab").onclick=openSheet;
+$("ov").onclick=function(e){if(e.target===$("ov"))closeSheet()};
+$("pri").onclick=function(e){if(e.target.dataset.p===undefined)return;pr=+e.target.dataset.p;setPri()};
+$("addBtn").onclick=add;
+$("txt").onkeydown=function(e){if(e.key==="Enter")add()};
+$("alertOk").onclick=function(){$("alert").style.display="none"};
+$("tabs").onclick=function(e){var f=e.target.dataset.f;if(!f)return;filter=f;
+  [].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.f===f)});render()};
+$("list").onclick=function(e){
+  var li=e.target.closest("li");if(!li)return;var id=li.dataset.id;
+  if(e.target.classList.contains("del")){tasks.forEach(function(t){if(t.id===id)unsched(t)});tasks=tasks.filter(function(t){return t.id!==id})}
+  else if(e.target.type==="checkbox"){tasks.forEach(function(t){if(t.id===id){t.done=e.target.checked;if(t.done)unsched(t);else sched(t)}})}
+  else return;
+  save();render();
+};
+load();render();check();try{var L0=LN();if(L0)L0.requestPermissions()}catch(e){}setInterval(check,10000);
+document.addEventListener("visibilitychange",function(){check();head()});
+})();
+</script>
+</body>
+</html>
